@@ -2,7 +2,7 @@
 set -eu
 
 script_dir=$(CDPATH= cd "$(dirname "$0")/.." && pwd)
-data_file="$script_dir/dynamic.json"
+data_file="$script_dir/../dynamic.json"
 response_file=$(mktemp)
 output_file=$(mktemp "$data_file.tmp.XXXXXX")
 trap 'rm -f "$response_file" "$output_file"' EXIT HUP INT TERM
