@@ -3,14 +3,49 @@ const hero = document.querySelector(".hero");
 let closeMegaMenu = () => {};
 
 if (siteHeader instanceof HTMLElement && hero instanceof HTMLElement) {
+  const headerInner = siteHeader.querySelector(".header-inner");
+
+  if (headerInner instanceof HTMLElement) {
+    headerInner.addEventListener("animationend", (event) => {
+      if (event.animationName === "floating-nav-enter") {
+        siteHeader.classList.remove("is-floating-nav-entering");
+      }
+
+      if (event.animationName === "floating-nav-exit") {
+        siteHeader.classList.remove("is-scrolled", "is-floating-nav-exiting", "is-on-dark");
+        closeMegaMenu(true);
+      }
+    });
+  }
+
   const updateHeaderStyle = () => {
     const isScrolled = hero.getBoundingClientRect().bottom <= 0;
-    siteHeader.classList.toggle("is-scrolled", isScrolled);
+    const wasScrolled = siteHeader.classList.contains("is-scrolled");
 
     if (!isScrolled) {
+      if (wasScrolled) {
+        if (!siteHeader.classList.contains("is-floating-nav-exiting")) {
+          siteHeader.classList.remove("is-floating-nav-entering");
+          siteHeader.classList.add("is-floating-nav-exiting");
+          closeMegaMenu(true);
+        }
+        return;
+      }
+
+      siteHeader.classList.remove("is-floating-nav-entering", "is-floating-nav-exiting");
       siteHeader.classList.remove("is-on-dark");
       closeMegaMenu(true);
       return;
+    }
+
+    if (siteHeader.classList.contains("is-floating-nav-exiting")) {
+      siteHeader.classList.remove("is-floating-nav-exiting");
+      siteHeader.classList.add("is-floating-nav-entering");
+    }
+
+    if (!wasScrolled) {
+      siteHeader.classList.add("is-scrolled");
+      siteHeader.classList.add("is-floating-nav-entering");
     }
 
     const headerRect = siteHeader.getBoundingClientRect();
@@ -52,6 +87,7 @@ if (
 ) {
   let isMegaMenuOpen = false;
   let isMegaMenuClosing = false;
+  let pointerDownInsideHeader = false;
   let megaTimers = [];
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -149,18 +185,34 @@ if (
   });
 
   siteHeader.addEventListener("focusout", (event) => {
-    if (!(event.relatedTarget instanceof Node) || !siteHeader.contains(event.relatedTarget)) {
+    if (
+      !pointerDownInsideHeader &&
+      (!(event.relatedTarget instanceof Node) || !siteHeader.contains(event.relatedTarget))
+    ) {
       closeMegaMenu();
     }
   });
 
   document.addEventListener("pointerdown", (event) => {
-    if (event.target instanceof Node && !siteHeader.contains(event.target)) {
+    pointerDownInsideHeader =
+      event.target instanceof Node && siteHeader.contains(event.target);
+
+    if (!pointerDownInsideHeader) {
+      closeMegaMenu();
+    }
+  }, { capture: true });
+
+  document.addEventListener("pointerup", (event) => {
+    const pointerReleasedOutside =
+      !(event.target instanceof Node) || !siteHeader.contains(event.target);
+    if (pointerReleasedOutside) {
+      pointerDownInsideHeader = false;
       closeMegaMenu();
     }
   });
 
   document.addEventListener("keydown", (event) => {
+    pointerDownInsideHeader = false;
     if (event.key === "Escape" && isMegaMenuOpen) {
       closeMegaMenu();
       megaToggle.focus();
