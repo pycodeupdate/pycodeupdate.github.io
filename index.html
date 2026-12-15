@@ -1,1 +1,282 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PyCodeUpdate focuses on application update management for Python developers. Its 0.0.1 alpha CLI prints the package version.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#eff3ee">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
 
+  <title>PyCodeUpdate: Python Update Management for Developers</title>
+  <link rel="canonical" href="https://pycodeupdate.github.io/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PyCodeUpdate">
+  <meta property="og:title" content="PyCodeUpdate: Python Update Management for Developers">
+  <meta property="og:description" content="PyCodeUpdate focuses on application update management for Python developers. Its 0.0.1 alpha CLI prints the package version.">
+  <meta property="og:url" content="https://pycodeupdate.github.io/">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/282604959?s=400&amp;v=4">
+  <meta property="og:image:alt" content="PyCodeUpdate project icon">
+  <meta name="twitter:card" content="summary">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://pycodeupdate.github.io/#organization",
+        "name": "PyCodeUpdate",
+        "url": "https://pycodeupdate.github.io/",
+        "sameAs": "https://github.com/pycodeupdate"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://pycodeupdate.github.io/#website",
+        "url": "https://pycodeupdate.github.io/",
+        "name": "PyCodeUpdate",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://pycodeupdate.github.io/#organization"
+        },
+        "about": {
+          "@id": "https://pycodeupdate.github.io/#software"
+        }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://pycodeupdate.github.io/#software",
+        "name": "PyCodeUpdate",
+        "description": "PyCodeUpdate focuses on application update management for Python applications. Its 0.0.1 alpha CLI prints the package version.",
+        "url": "https://pycodeupdate.github.io/",
+        "codeRepository": "https://github.com/pycodeupdate/pycodeupdate",
+        "programmingLanguage": "Python",
+        "runtimePlatform": "Python 3.12 and later",
+        "version": "0.0.1",
+        "license": "https://opensource.org/license/mit/"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="PyCodeUpdate home">
+        <img src="/favicon.svg" width="34" height="34" alt="">
+        <span>PyCodeUpdate</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#planned">GitHub Releases</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="site-header floating-header" aria-hidden="true" inert>
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="PyCodeUpdate home">
+        <img src="/favicon.svg" width="34" height="34" alt="">
+        <span>PyCodeUpdate</span>
+      </a>
+      <nav class="site-nav" aria-label="Floating main navigation">
+        <a href="#planned">GitHub Releases</a>
+        <a href="#resources">Resources</a>
+      </nav>
+      <button class="mega-toggle" type="button" aria-expanded="false" aria-controls="mega-navigation" aria-label="Open site navigation" data-mega-toggle>
+        <svg class="mega-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="m5 9 7 7 7-7"></path>
+        </svg>
+      </button>
+      <section class="mega-panel" id="mega-navigation" aria-label="Explore PyCodeUpdate" aria-hidden="true" inert data-mega-panel>
+        <div class="mega-panel-content">
+          <div class="mega-panel-heading">
+            <div>
+              <h2>Explore PyCodeUpdate</h2>
+              <p>Tools and resources for Python app updates.</p>
+            </div>
+          </div>
+          <nav class="mega-links" aria-label="More from PyCodeUpdate">
+            <a class="mega-link" href="#planned">
+              <span class="mega-link-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z"/><path d="m9 14 2 2 4-4"/></svg>
+              </span>
+              <span><strong>GitHub Releases</strong><small>See the update roadmap</small></span>
+            </a>
+            <a class="mega-link" href="#resources">
+              <span class="mega-link-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7h8m-8 3h7"/></svg>
+              </span>
+              <span><strong>Resources</strong><small>Documentation and downloads</small></span>
+            </a>
+            <a class="mega-link" href="https://pycodeupdate.readthedocs.io/">
+              <span class="mega-link-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8m-8 4h8m-8 4h5"/></svg>
+              </span>
+              <span><strong>Documentation</strong><small>Read the official project docs</small></span>
+            </a>
+            <a class="mega-link" href="https://github.com/pycodeupdate/pycodeupdate">
+              <span class="mega-link-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.2-1.5 6.2-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6S17.6 1.2 15 3a13.2 13.2 0 0 0-7 0C5.4 1.2 3.2 1.5 3.2 1.5a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7A3.4 3.4 0 0 0 7 18v4"/></svg>
+              </span>
+              <span><strong>Source code</strong><small>Contribute on GitHub</small></span>
+            </a>
+          </nav>
+        </div>
+      </section>
+    </div>
+    <div class="stars-widget" data-stars-widget>
+      <a class="stars-pill" data-stars-pill href="https://github.com/pycodeupdate/pycodeupdate" aria-label="Star PyCodeUpdate on GitHub. 0 stars.">
+        <img class="github-mark" src="https://github.githubassets.com/favicons/favicon.svg" width="18" height="18" alt="">
+        <span class="stars-count" data-star-count>0</span>
+      </a>
+      <div class="stars-info">
+        <span class="stars-card-heading">
+          <span class="stars-logo-frame">
+            <img class="github-mark" src="https://github.githubassets.com/favicons/favicon.svg" width="20" height="20" alt="">
+          </span>
+          <span class="stars-card-title">
+            <span class="stars-kicker">GitHub repository</span>
+            <strong>PyCodeUpdate</strong>
+          </span>
+          <a class="stars-menu-star" href="https://github.com/pycodeupdate/pycodeupdate" aria-label="Open PyCodeUpdate on GitHub to star it">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="m12 3 2.8 5.7 6.3.9-4.55 4.43 1.07 6.26L12 17.35l-5.62 2.95 1.07-6.26L2.9 9.6l6.3-.9L12 3Z"></path>
+            </svg>
+          </a>
+        </span>
+        <span class="stars-metric">
+          <span class="stars-detail" data-star-detail-count>0</span>
+          <span class="stars-detail-label" data-star-detail-label>GitHub stars</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero" data-enter aria-labelledby="page-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Python developer tool <span class="eyebrow-divider" aria-hidden="true">/</span> Open source</p>
+          <h1 id="page-title">Python update tooling for app developers.</h1>
+          <p class="lead">PyCodeUpdate is building reusable update management for Python applications. Its 0.0.1 alpha CLI reports the package version; GitHub Releases downloads are the first milestone.</p>
+          <div class="hero-actions">
+            <a class="button btn btn--primary" href="https://github.com/pycodeupdate/pycodeupdate">View source code</a>
+            <a class="button button-secondary btn btn--secondary" href="https://pycodeupdate.readthedocs.io/">Read the documentation</a>
+          </div>
+        </div>
+        <aside class="hero-scene" data-flow-motion role="group" aria-label="Planned update path from the current 0.0.1 alpha toward GitHub Releases downloads for Python applications.">
+          <div class="hero-scene-visual" data-hero-parallax data-enter-media aria-hidden="true">
+            <svg class="hero-route" data-parallax-depth="-0.35" viewBox="0 0 640 300" preserveAspectRatio="none" focusable="false">
+              <path class="hero-route-rail" d="M42 220C148 220 145 92 306 92s152 128 292 128"></path>
+              <path class="hero-route-signal" pathLength="100" d="M42 220C148 220 145 92 306 92s152 128 292 128"></path>
+              <circle class="hero-route-point hero-route-point-start" cx="42" cy="220" r="7"></circle>
+              <circle class="hero-route-point hero-route-point-mid" cx="306" cy="92" r="7"></circle>
+              <circle class="hero-route-point hero-route-point-end" cx="598" cy="220" r="7"></circle>
+            </svg>
+            <span class="hero-route-node hero-route-node-start" data-parallax-depth="0.45">
+              <span>Current alpha</span>
+              <strong>0.0.1</strong>
+            </span>
+            <span class="hero-route-node hero-route-node-release" data-parallax-depth="0.85">
+              <span>First milestone</span>
+              <strong>GitHub Releases</strong>
+            </span>
+            <span class="hero-route-node hero-route-node-app" data-parallax-depth="1.2">
+              <span>For</span>
+              <strong>Python applications</strong>
+            </span>
+          </div>
+          <button class="hero-motion-toggle" type="button" data-motion-toggle aria-label="Pause release path animation" aria-pressed="false">
+            <svg class="motion-icon-pause" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M7 5v10M13 5v10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+            </svg>
+            <svg class="motion-icon-play" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="m7 5 8 5-8 5z" fill="currentColor"></path>
+            </svg>
+          </button>
+        </aside>
+      </div>
+      <a class="hero-next" href="#planned">See the planned scope <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="planned-section" id="planned" data-moment="iris-opens" data-moment-opts='{"from":"base"}' aria-labelledby="planned-title">
+      <div class="wrap planned-inner">
+        <div class="planned-copy">
+          <p class="section-kicker">Initial development scope</p>
+          <h2 id="planned-title">GitHub Releases update downloads</h2>
+          <p>PyCodeUpdate aims to simplify update management for Python applications, beginning with downloads from GitHub Releases.</p>
+        </div>
+
+        <div class="release-diagram" role="img" aria-label="Initial scope: downloading application updates from GitHub Releases.">
+          <div class="flow-node">
+            <span class="flow-label">Release source</span>
+            <strong>GitHub Releases</strong>
+          </div>
+          <svg class="flow-line" viewBox="0 0 240 36" aria-hidden="true" focusable="false">
+            <path class="flow-track" d="M2 18h232"></path>
+            <path class="flow-trace" d="M2 18h232"></path>
+            <path class="flow-arrow" d="m225 9 9 9-9 9"></path>
+          </svg>
+          <div class="flow-node flow-node-destination">
+            <span class="flow-label">Initial scope</span>
+            <strong>Application update downloads</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="resources-section" id="resources" aria-labelledby="resources-title">
+      <div class="wrap resources-inner">
+        <div class="resources-heading">
+          <p class="section-kicker">Official links</p>
+          <img class="resources-mark" src="/favicon.svg" width="56" height="56" alt="">
+          <h2 id="resources-title">PyCodeUpdate resources</h2>
+          <a class="button btn btn--primary resources-cta" href="https://github.com/pycodeupdate/pycodeupdate">View source code</a>
+        </div>
+        <ul class="resource-list">
+          <li>
+            <a class="resource-link" href="https://pycodeupdate.readthedocs.io/">
+              <span class="resource-name">Documentation</span>
+              <span class="resource-description">Read the official project docs</span>
+              <span class="resource-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="resource-link" href="https://pypi.org/project/pycodeupdate/">
+              <span class="resource-name">PyPI package</span>
+              <span class="resource-description">View the published Python package</span>
+              <span class="resource-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="resource-link" href="https://github.com/pycodeupdate/pycodeupdate/releases/tag/v0.0.1">
+              <span class="resource-name">Release 0.0.1</span>
+              <span class="resource-description">Read the release announcement on GitHub</span>
+              <span class="resource-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="/" aria-label="PyCodeUpdate home">PyCodeUpdate</a>
+      <a href="https://github.com/pycodeupdate">PyCodeUpdate on GitHub</a>
+    </div>
+  </footer>
+  <script src="/script.js" defer></script>
+</body>
+</html>

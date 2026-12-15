@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360" fill="none">
+  <defs>
+    <linearGradient id="arrowGrad" x1="281.5" y1="91.5" x2="250.5" y2="295.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67a368" />
+      <stop offset="38%" stop-color="#65a267" />
+      <stop offset="56%" stop-color="#4b8756" />
+      <stop offset="76%" stop-color="#22543a" />
+      <stop offset="90%" stop-color="#1c4734" />
+      <stop offset="100%" stop-color="#1b4333" />
+    </linearGradient>
+
+    <linearGradient id="barGrad" x1="195.5" y1="208.5" x2="85.5" y2="306.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5c9962" />
+      <stop offset="50%" stop-color="#508c5b" />
+      <stop offset="100%" stop-color="#458255" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect width="360" height="360" fill="#000" fill-opacity="0" />
+
+  
+  <path fill="#1b4232" d="
+    M 73.7 259.4
+    A 134.7 134.7 0 0 1 257.4 70.8
+    Q 263 75.5 258 81.5
+    L 242 98.5
+    Q 237 103 231.2 98.7
+    A 97.6 97.6 0 0 0 99.1 229.7
+    Q 101.5 234 96.5 238.5
+    L 73.7 259.4
+    Z
+  " />
+
+  
+  <path fill="url(#barGrad)" d="
+    M 60.5 307
+    L 136.5 220
+    Q 148.5 208 164.5 208
+    L 223.5 208
+    L 128 306
+    Q 126.5 307 124 307
+    Z
+  " />
+
+  
+  <path fill="url(#arrowGrad)" d="
+    M 151.4 305.8
+    L 182.5 271.9
+    A 87.3 87.3 0 0 0 267.5 184.7
+    L 267.5 166
+    L 215 166
+    L 280 92.5
+    Q 281.5 90.7 283 92.5
+    L 348.5 166
+    L 308 166
+    L 308 182.4
+    A 126.9 126.9 0 0 1 151.4 305.8
+    Z
+  " />
+</svg>
