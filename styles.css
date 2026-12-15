@@ -125,6 +125,31 @@ body > a:focus-visible,
   background: transparent;
 }
 
+.site-header.floating-header {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+  height: var(--header-height);
+  min-height: var(--header-height);
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.site-header.floating-header.is-scrolled {
+  position: fixed;
+  inset: 0 0 auto;
+  opacity: 1;
+  visibility: visible;
+}
+
+.site-header.floating-header.is-scrolled .header-inner,
+.site-header.floating-header.is-scrolled .stars-widget {
+  pointer-events: auto;
+}
+
 .site-header.is-scrolled .header-inner {
   position: absolute;
   top: 10px;

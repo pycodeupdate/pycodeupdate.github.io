@@ -1,18 +1,20 @@
-const siteHeader = document.querySelector(".site-header");
+const floatingNav = document.querySelector(".floating-header");
 const hero = document.querySelector(".hero");
 let closeMegaMenu = () => {};
 
-if (siteHeader instanceof HTMLElement && hero instanceof HTMLElement) {
-  const headerInner = siteHeader.querySelector(".header-inner");
+if (floatingNav instanceof HTMLElement && hero instanceof HTMLElement) {
+  const headerInner = floatingNav.querySelector(".header-inner");
 
   if (headerInner instanceof HTMLElement) {
     headerInner.addEventListener("animationend", (event) => {
       if (event.animationName === "floating-nav-enter") {
-        siteHeader.classList.remove("is-floating-nav-entering");
+        floatingNav.classList.remove("is-floating-nav-entering");
       }
 
       if (event.animationName === "floating-nav-exit") {
-        siteHeader.classList.remove("is-scrolled", "is-floating-nav-exiting", "is-on-dark");
+        floatingNav.classList.remove("is-scrolled", "is-floating-nav-exiting", "is-on-dark");
+        floatingNav.setAttribute("aria-hidden", "true");
+        floatingNav.inert = true;
         closeMegaMenu(true);
       }
     });
@@ -20,39 +22,46 @@ if (siteHeader instanceof HTMLElement && hero instanceof HTMLElement) {
 
   const updateHeaderStyle = () => {
     const isScrolled = hero.getBoundingClientRect().bottom <= 0;
-    const wasScrolled = siteHeader.classList.contains("is-scrolled");
+    const wasScrolled = floatingNav.classList.contains("is-scrolled");
 
     if (!isScrolled) {
       if (wasScrolled) {
-        if (!siteHeader.classList.contains("is-floating-nav-exiting")) {
-          siteHeader.classList.remove("is-floating-nav-entering");
-          siteHeader.classList.add("is-floating-nav-exiting");
+        if (!floatingNav.classList.contains("is-floating-nav-exiting")) {
+          floatingNav.classList.remove("is-floating-nav-entering");
+          floatingNav.classList.add("is-floating-nav-exiting");
+          floatingNav.setAttribute("aria-hidden", "true");
+          floatingNav.inert = true;
           closeMegaMenu(true);
         }
         return;
       }
 
-      siteHeader.classList.remove("is-floating-nav-entering", "is-floating-nav-exiting");
-      siteHeader.classList.remove("is-on-dark");
+      floatingNav.classList.remove("is-floating-nav-entering", "is-floating-nav-exiting");
+      floatingNav.classList.remove("is-on-dark");
+      floatingNav.setAttribute("aria-hidden", "true");
+      floatingNav.inert = true;
       closeMegaMenu(true);
       return;
     }
 
-    if (siteHeader.classList.contains("is-floating-nav-exiting")) {
-      siteHeader.classList.remove("is-floating-nav-exiting");
-      siteHeader.classList.add("is-floating-nav-entering");
+    if (floatingNav.classList.contains("is-floating-nav-exiting")) {
+      floatingNav.classList.remove("is-floating-nav-exiting");
+      floatingNav.classList.add("is-floating-nav-entering");
+      floatingNav.setAttribute("aria-hidden", "false");
+      floatingNav.inert = false;
     }
 
     if (!wasScrolled) {
-      siteHeader.classList.add("is-scrolled");
-      siteHeader.classList.add("is-floating-nav-entering");
+      floatingNav.classList.add("is-scrolled", "is-floating-nav-entering");
+      floatingNav.setAttribute("aria-hidden", "false");
+      floatingNav.inert = false;
     }
 
-    const headerRect = siteHeader.getBoundingClientRect();
+    const headerRect = floatingNav.getBoundingClientRect();
     const probeY = Math.min(window.innerHeight - 1, headerRect.top + headerRect.height / 2);
     const underHeader = document
       .elementsFromPoint(window.innerWidth / 2, probeY)
-      .find((element) => !siteHeader.contains(element));
+      .find((element) => !floatingNav.contains(element));
     let background = underHeader?.closest("main > section, footer") ?? document.body;
 
     while (background) {
@@ -62,14 +71,14 @@ if (siteHeader instanceof HTMLElement && hero instanceof HTMLElement) {
         const luminance = [red, green, blue]
           .map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4))
           .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
-        siteHeader.classList.toggle("is-on-dark", luminance < 0.4);
+        floatingNav.classList.toggle("is-on-dark", luminance < 0.4);
         return;
       }
 
       background = background.parentElement;
     }
 
-    siteHeader.classList.remove("is-on-dark");
+    floatingNav.classList.remove("is-on-dark");
   };
 
   updateHeaderStyle();
@@ -77,11 +86,11 @@ if (siteHeader instanceof HTMLElement && hero instanceof HTMLElement) {
   window.addEventListener("resize", updateHeaderStyle);
 }
 
-const megaToggle = document.querySelector("[data-mega-toggle]");
-const megaPanel = document.querySelector("[data-mega-panel]");
+const megaToggle = floatingNav?.querySelector("[data-mega-toggle]");
+const megaPanel = floatingNav?.querySelector("[data-mega-panel]");
 
 if (
-  siteHeader instanceof HTMLElement &&
+  floatingNav instanceof HTMLElement &&
   megaToggle instanceof HTMLButtonElement &&
   megaPanel instanceof HTMLElement
 ) {
@@ -111,7 +120,7 @@ if (
   };
 
   const openMegaMenu = () => {
-    if (!siteHeader.classList.contains("is-scrolled")) {
+    if (!floatingNav.classList.contains("is-scrolled")) {
       return;
     }
 
@@ -119,18 +128,18 @@ if (
     isMegaMenuOpen = true;
     isMegaMenuClosing = false;
     setMegaExpanded(true);
-    siteHeader.classList.add("is-mega-opening");
+    floatingNav.classList.add("is-mega-opening");
 
     scheduleStage(() => {
-      siteHeader.classList.add("is-mega-expanded");
+      floatingNav.classList.add("is-mega-expanded");
       scheduleStage(() => {
-        siteHeader.classList.add("is-mega-open");
+        floatingNav.classList.add("is-mega-open");
         scheduleStage(() => {
           megaPanel.setAttribute("aria-hidden", "false");
           megaPanel.inert = false;
-          siteHeader.classList.add("is-mega-content-open");
+          floatingNav.classList.add("is-mega-content-open");
           scheduleStage(() => {
-            siteHeader.classList.add("is-mega-divider-visible");
+            floatingNav.classList.add("is-mega-divider-visible");
           }, 180);
         }, 580);
       }, 580);
@@ -148,7 +157,7 @@ if (
 
     if (immediate) {
       isMegaMenuClosing = false;
-      siteHeader.classList.remove(
+      floatingNav.classList.remove(
         "is-mega-open",
         "is-mega-content-open",
         "is-mega-divider-visible",
@@ -161,15 +170,15 @@ if (
     }
 
     isMegaMenuClosing = true;
-    siteHeader.classList.remove("is-mega-content-open", "is-mega-divider-visible");
+    floatingNav.classList.remove("is-mega-content-open", "is-mega-divider-visible");
     megaPanel.setAttribute("aria-hidden", "true");
     megaPanel.inert = true;
     scheduleStage(() => {
-      siteHeader.classList.remove("is-mega-open");
+      floatingNav.classList.remove("is-mega-open");
       scheduleStage(() => {
-        siteHeader.classList.remove("is-mega-expanded");
+        floatingNav.classList.remove("is-mega-expanded");
         scheduleStage(() => {
-          siteHeader.classList.remove("is-mega-opening");
+          floatingNav.classList.remove("is-mega-opening");
           isMegaMenuClosing = false;
         }, 580);
       }, 580);
@@ -184,10 +193,10 @@ if (
     }
   });
 
-  siteHeader.addEventListener("focusout", (event) => {
+  floatingNav.addEventListener("focusout", (event) => {
     if (
       !pointerDownInsideHeader &&
-      (!(event.relatedTarget instanceof Node) || !siteHeader.contains(event.relatedTarget))
+      (!(event.relatedTarget instanceof Node) || !floatingNav.contains(event.relatedTarget))
     ) {
       closeMegaMenu();
     }
@@ -195,7 +204,7 @@ if (
 
   document.addEventListener("pointerdown", (event) => {
     pointerDownInsideHeader =
-      event.target instanceof Node && siteHeader.contains(event.target);
+      event.target instanceof Node && floatingNav.contains(event.target);
 
     if (!pointerDownInsideHeader) {
       closeMegaMenu();
@@ -204,7 +213,7 @@ if (
 
   document.addEventListener("pointerup", (event) => {
     const pointerReleasedOutside =
-      !(event.target instanceof Node) || !siteHeader.contains(event.target);
+      !(event.target instanceof Node) || !floatingNav.contains(event.target);
     if (pointerReleasedOutside) {
       pointerDownInsideHeader = false;
       closeMegaMenu();

@@ -66,12 +66,6 @@
   </script>
 
   <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/assets/motion/motion.css">
-  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-  <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-  <link rel="modulepreload" href="/assets/moments/moments.js">
-  <link rel="modulepreload" href="/assets/moments/lib.js">
-  <link rel="modulepreload" href="/assets/moments/iris-opens/moment.js">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -83,6 +77,19 @@
         <span>PyCodeUpdate</span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
+        <a href="#planned">GitHub Releases</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="site-header floating-header" aria-hidden="true" inert>
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="PyCodeUpdate home">
+        <img src="/favicon.svg" width="34" height="34" alt="">
+        <span>PyCodeUpdate</span>
+      </a>
+      <nav class="site-nav" aria-label="Floating main navigation">
         <a href="#planned">GitHub Releases</a>
         <a href="#resources">Resources</a>
       </nav>
@@ -154,7 +161,7 @@
         </span>
       </div>
     </div>
-  </header>
+  </div>
 
   <main id="main">
     <section class="hero" data-enter aria-labelledby="page-title">
@@ -271,7 +278,5 @@
     </div>
   </footer>
   <script src="/script.js" defer></script>
-  <script type="module" src="/assets/motion/motion.js"></script>
-  <script type="module" src="/assets/moments/moments.js"></script>
 </body>
 </html>
