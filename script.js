@@ -1,5 +1,6 @@
 const siteHeader = document.querySelector(".site-header");
 const hero = document.querySelector(".hero");
+let closeMegaMenu = () => {};
 
 if (siteHeader instanceof HTMLElement && hero instanceof HTMLElement) {
   const updateHeaderStyle = () => {
@@ -8,6 +9,7 @@ if (siteHeader instanceof HTMLElement && hero instanceof HTMLElement) {
 
     if (!isScrolled) {
       siteHeader.classList.remove("is-on-dark");
+      closeMegaMenu(true);
       return;
     }
 
@@ -38,6 +40,133 @@ if (siteHeader instanceof HTMLElement && hero instanceof HTMLElement) {
   updateHeaderStyle();
   window.addEventListener("scroll", updateHeaderStyle, { passive: true });
   window.addEventListener("resize", updateHeaderStyle);
+}
+
+const megaToggle = document.querySelector("[data-mega-toggle]");
+const megaPanel = document.querySelector("[data-mega-panel]");
+
+if (
+  siteHeader instanceof HTMLElement &&
+  megaToggle instanceof HTMLButtonElement &&
+  megaPanel instanceof HTMLElement
+) {
+  let isMegaMenuOpen = false;
+  let isMegaMenuClosing = false;
+  let megaTimers = [];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const clearMegaTimers = () => {
+    for (const timer of megaTimers) {
+      window.clearTimeout(timer);
+    }
+    megaTimers = [];
+  };
+
+  const setMegaExpanded = (expanded) => {
+    megaToggle.setAttribute("aria-expanded", String(expanded));
+    megaToggle.setAttribute(
+      "aria-label",
+      expanded ? "Close site navigation" : "Open site navigation",
+    );
+  };
+
+  const scheduleStage = (callback, delay) => {
+    megaTimers.push(window.setTimeout(callback, reducedMotion.matches ? 0 : delay));
+  };
+
+  const openMegaMenu = () => {
+    if (!siteHeader.classList.contains("is-scrolled")) {
+      return;
+    }
+
+    clearMegaTimers();
+    isMegaMenuOpen = true;
+    isMegaMenuClosing = false;
+    setMegaExpanded(true);
+    siteHeader.classList.add("is-mega-opening");
+
+    scheduleStage(() => {
+      siteHeader.classList.add("is-mega-expanded");
+      scheduleStage(() => {
+        siteHeader.classList.add("is-mega-open");
+        scheduleStage(() => {
+          megaPanel.setAttribute("aria-hidden", "false");
+          megaPanel.inert = false;
+          siteHeader.classList.add("is-mega-content-open");
+          scheduleStage(() => {
+            siteHeader.classList.add("is-mega-divider-visible");
+          }, 180);
+        }, 580);
+      }, 580);
+    }, 330);
+  };
+
+  closeMegaMenu = (immediate = false) => {
+    if (!immediate && (!isMegaMenuOpen || isMegaMenuClosing)) {
+      return;
+    }
+
+    clearMegaTimers();
+    isMegaMenuOpen = false;
+    setMegaExpanded(false);
+
+    if (immediate) {
+      isMegaMenuClosing = false;
+      siteHeader.classList.remove(
+        "is-mega-open",
+        "is-mega-content-open",
+        "is-mega-divider-visible",
+        "is-mega-expanded",
+        "is-mega-opening",
+      );
+      megaPanel.setAttribute("aria-hidden", "true");
+      megaPanel.inert = true;
+      return;
+    }
+
+    isMegaMenuClosing = true;
+    siteHeader.classList.remove("is-mega-content-open", "is-mega-divider-visible");
+    megaPanel.setAttribute("aria-hidden", "true");
+    megaPanel.inert = true;
+    scheduleStage(() => {
+      siteHeader.classList.remove("is-mega-open");
+      scheduleStage(() => {
+        siteHeader.classList.remove("is-mega-expanded");
+        scheduleStage(() => {
+          siteHeader.classList.remove("is-mega-opening");
+          isMegaMenuClosing = false;
+        }, 580);
+      }, 580);
+    }, 180);
+  };
+
+  megaToggle.addEventListener("click", () => {
+    if (isMegaMenuOpen) {
+      closeMegaMenu();
+    } else {
+      openMegaMenu();
+    }
+  });
+
+  siteHeader.addEventListener("focusout", (event) => {
+    if (!(event.relatedTarget instanceof Node) || !siteHeader.contains(event.relatedTarget)) {
+      closeMegaMenu();
+    }
+  });
+
+  document.addEventListener("pointerdown", (event) => {
+    if (event.target instanceof Node && !siteHeader.contains(event.target)) {
+      closeMegaMenu();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isMegaMenuOpen) {
+      closeMegaMenu();
+      megaToggle.focus();
+    }
+  });
+
 }
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
