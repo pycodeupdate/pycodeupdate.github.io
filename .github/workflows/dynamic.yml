@@ -1,0 +1,29 @@
+name: Update Dynamic Contents
+
+on:
+  schedule:
+    - cron: "0 0 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-dynamic-contents:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Fetch and update dynamic contents
+        run: sh .github/scripts/dynamic.sh
+      - name: Commit updated dynamic contents
+        run: |
+          if git diff --quiet -- dynamic.json; then
+            echo "No changes detected in dynamic.json. Skipping commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282github-actions[bot]@users.noreply.github.com"
+          git add -- dynamic.json
+          git commit -m "bot: update dynamic contents"
+          git push

@@ -367,7 +367,7 @@ if (
   const loadStarCount = async () => {
     try {
       const response = await fetch(
-        "https://cdn.jsdelivr.net/gh/pycodeupdate/pycodeupdate.github.io@main/site-data.json",
+        "https://cdn.jsdelivr.net/gh/pycodeupdate/pycodeupdate.github.io@main/dynamic.json",
       );
 
       if (!response.ok) {
